@@ -1,0 +1,687 @@
+{
+  "model": "qwen3:4b",
+  "messages": {
+    "summary": {
+      "fullyCorrect": "23/30",
+      "amounts": "17/18",
+      "category": "14/18",
+      "account": "18/18",
+      "date": "18/18",
+      "action": "28/30",
+      "skippedModel": "2/30",
+      "medianSeconds": "1.2"
+    },
+    "rows": [
+      {
+        "text": "170 idli vada hdfc",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.227262068,
+        "calls": 1,
+        "got": {
+          "spends": [[170, "Food", "HDFC", 0, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "cab home cost 410, sbi",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.1870485630000003,
+        "calls": 1,
+        "got": {
+          "spends": [[410, "Transport", "SBI", 0, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "got myself a raincoat, 1150 from hdfc",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.2943234000000001,
+        "calls": 1,
+        "got": {
+          "spends": [[1150, "Shopping", "HDFC", 0, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "two coffees for 360 and a sandwich 190, hdfc",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.776943593,
+        "calls": 1,
+        "got": {
+          "spends": [
+            [360, "Food", "HDFC", 0, "out"],
+            [190, "Food", "HDFC", 0, "out"]
+          ],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "water bill was 420 yesterday, sbi",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.2822399559999995,
+        "calls": 1,
+        "got": {
+          "spends": [[420, "Bills", "SBI", 1, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "milk and eggs 145 cash",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.1404622099999997,
+        "calls": 1,
+        "got": {
+          "spends": [[145, "Groceries", "Cash", 0, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "paid the dentist 1,600 on 11 nov with hdfc",
+        "amounts": true,
+        "direction": true,
+        "category": false,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.3691565449999998,
+        "calls": 1,
+        "got": {
+          "spends": [[1600, "Other", "HDFC", 9, "out"]],
+          "actions": ""
+        },
+        "correct": false
+      },
+      {
+        "text": "train to mumbai 985.50 sbi 4 days ago",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.5085524590000003,
+        "calls": 1,
+        "got": {
+          "spends": [[985.5, "Transport", "SBI", 4, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "maine 80 rupaye ki chai pi cash se",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.113170113000002,
+        "calls": 1,
+        "got": {
+          "spends": [[80, "Food", "Cash", 0, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "aaj bijli ka bill bhara 1450 hdfc se",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.290660796,
+        "calls": 1,
+        "got": {
+          "spends": [[1450, "Bills", "HDFC", 0, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "parso movie dekhi 340 ki sbi se",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.2717416279999998,
+        "calls": 1,
+        "got": {
+          "spends": [[340, "Fun", "SBI", 2, "out"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "kal dawai li 260 ki, cash",
+        "amounts": true,
+        "direction": true,
+        "category": false,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.1520212219999995,
+        "calls": 1,
+        "got": {
+          "spends": [[260, "Other", "Cash", 1, "out"]],
+          "actions": ""
+        },
+        "correct": false
+      },
+      {
+        "text": "hotstar renewed, 299 off hdfc",
+        "amounts": true,
+        "direction": false,
+        "category": false,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.2267406530000007,
+        "calls": 1,
+        "got": {
+          "spends": [[299, "Income", "HDFC", 0, "in"]],
+          "actions": ""
+        },
+        "correct": false
+      },
+      {
+        "text": "got shoes 2.4k and socks 180, both sbi",
+        "amounts": true,
+        "direction": true,
+        "category": false,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.6305070000000015,
+        "calls": 1,
+        "got": {
+          "spends": [
+            [2400, "Shopping", "SBI", 0, "out"],
+            [180, "Other", "SBI", 0, "out"]
+          ],
+          "actions": ""
+        },
+        "correct": false
+      },
+      {
+        "text": "took the metro twice today, 45 each way, cash",
+        "amounts": false,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.440971174000002,
+        "calls": 1,
+        "got": {
+          "spends": [[45, "Transport", "Cash", 0, "out"]],
+          "actions": ""
+        },
+        "correct": false
+      },
+      {
+        "text": "bonus came in!! 12k in hdfc",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.2022704599999998,
+        "calls": 1,
+        "got": {
+          "spends": [[12000, "Income", "HDFC", 0, "in"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "amazon gave back 1299 for the return, sbi",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.2332763589999995,
+        "calls": 1,
+        "got": {
+          "spends": [[1299, "Income", "SBI", 0, "in"]],
+          "actions": ""
+        },
+        "correct": true
+      },
+      {
+        "text": "lunch 130 sbi. sbi is now at 6,070",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.7699368070000019,
+        "calls": 1,
+        "got": {
+          "spends": [[130, "Food", "SBI", 0, "out"]],
+          "actions": "balance"
+        },
+        "correct": true
+      },
+      {
+        "text": "put 3000 from hdfc into sbi",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.2959776569999994,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "move"
+        },
+        "correct": true
+      },
+      {
+        "text": "only 310 cash left on me",
+        "amounts": false,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": false,
+        "seconds": 0.8984657860000007,
+        "calls": 1,
+        "got": {
+          "spends": [[310, "Other", "Cash", 0, "out"]],
+          "actions": ""
+        },
+        "correct": false
+      },
+      {
+        "text": "spend on cabs in october?",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.0250352500000008,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "howmuch"
+        },
+        "correct": true
+      },
+      {
+        "text": "last time i ordered swiggy?",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.057152498999996,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "when"
+        },
+        "correct": true
+      },
+      {
+        "text": "thinking of a 25k watch, can i swing it",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.2022282909999995,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "afford"
+        },
+        "correct": true
+      },
+      {
+        "text": "plan next month's budget for me",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 0.00004204999999637948,
+        "calls": 0,
+        "got": {
+          "spends": [],
+          "actions": "plan"
+        },
+        "correct": true
+      },
+      {
+        "text": "saving for a bike, 90k by august",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.1496367940000054,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "goal"
+        },
+        "correct": true
+      },
+      {
+        "text": "limit fun to 1500 a month",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.214778548000002,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "category"
+        },
+        "correct": true
+      },
+      {
+        "text": "the pharmacy one should be 190",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": false,
+        "seconds": 0.00011923599999863654,
+        "calls": 0,
+        "got": {
+          "spends": [],
+          "actions": "ask"
+        },
+        "correct": false
+      },
+      {
+        "text": "get rid of the spotify entry, it's wrong",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 0.899689830000003,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "fix"
+        },
+        "correct": true
+      },
+      {
+        "text": "am i bad at saving or is my salary just small",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.192048275000001,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "ask"
+        },
+        "correct": true
+      },
+      {
+        "text": "my roommate moved out so rent is all on me now, what do i do",
+        "amounts": true,
+        "direction": true,
+        "category": true,
+        "account": true,
+        "date": true,
+        "action": true,
+        "seconds": 1.1899186780000017,
+        "calls": 1,
+        "got": {
+          "spends": [],
+          "actions": "ask"
+        },
+        "correct": true
+      }
+    ]
+  },
+  "questions": {
+    "summary": {
+      "answered": "12/12",
+      "usedRightTool": "12/12",
+      "firstDraftGrounded": "8/12",
+      "finalGrounded": "12/12",
+      "medianSeconds": "14.1"
+    },
+    "rows": [
+      {
+        "text": "is my food spending going up?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": true,
+        "firstDraftDropped": [],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 9.987939128999999,
+        "tools": ["compare_months({\"about\":\"food\"})"],
+        "answer": "Your food spending is actually down 4% this month so far compared to last month. You spent ₹4,390 this month vs ₹4,586 last month. That's ₹196 less! Keep it up — maybe try cooking one meal a week to save even more."
+      },
+      {
+        "text": "how much would i keep if i dropped spotify?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": true,
+        "firstDraftDropped": [],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 6.569131135999997,
+        "tools": ["bills_and_subscriptions({})"],
+        "answer": "If you drop Spotify, you'd keep ₹119 every month. That's a solid chunk to add to savings!"
+      },
+      {
+        "text": "should i buy a 30000 phone now?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": true,
+        "firstDraftDropped": [],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 8.854570200000001,
+        "tools": ["can_i_afford({\"item\":\"30000 phone\",\"price\":30000})"],
+        "answer": "Not yet, but you can save ₹6,000 a month by Feb 2027 or ₹12,500 by Apr 2027. Start with the smaller target to feel the difference soon."
+      },
+      {
+        "text": "am i on track to hit my savings target?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": false,
+        "firstDraftDropped": ["Try cutting late-night shopping by 20% next week to boost savings."],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 22.33817307199999,
+        "tools": ["money_overview({})"],
+        "answer": "Honestly, you're on track! Your savings target is ₹6,000 a month, and you've saved ₹0 since last payday but are on pace to hit it. With ₹25,500 total balance and next payday in 11 days, focus on cutting small habits."
+      },
+      {
+        "text": "why does so much go on weekends... or is it just swiggy?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": false,
+        "firstDraftDropped": [
+          "Weekends are when Swiggy eats the most — ₹706 this week, which is 48% of your food spending.",
+          "If you cut Swiggy to ₹300 a week, you’d save ₹1,122."
+        ],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 24.699063309000003,
+        "tools": [
+          "spending({\"about\":\"food\",\"period\":\"this week\"})",
+          "spending({\"about\":\"food\",\"period\":\"last 30 days\"})"
+        ],
+        "answer": "Last month, Swiggy was ₹5,122 out of ₹7,425 total food. Try ordering less on weekends and cook once a week."
+      },
+      {
+        "text": "what if i cut cabs by a quarter?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": true,
+        "firstDraftDropped": [],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 9.259732806999994,
+        "tools": ["what_if({\"about\":\"cabs\",\"cut_percent\":25})"],
+        "answer": "Cutting cabs by 25% would save you ₹581 a month (₹6,972 a year). That's a solid chunk to put toward savings!"
+      },
+      {
+        "text": "should i pause the goa trip?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": true,
+        "firstDraftDropped": [],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 16.880512986000017,
+        "tools": ["goals({})", "can_i_afford({\"item\":\"Goa Trip\",\"price\":18000})"],
+        "answer": "You're close to the Goa trip! With ₹12,000 saved, you need ₹6,000 more to reach ₹18,000. Right now, you can save ₹6,000 a month and hit the goal by Dec 2026 — that's before your target date. Pause the trip for now and focus on saving. You'll have enough time to plan and enjoy it later."
+      },
+      {
+        "text": "can you suggest a sensible limit for transport?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": true,
+        "firstDraftDropped": [],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 14.058822287000018,
+        "tools": [
+          "spending({\"about\":\"transport\",\"period\":\"last 30 days\"})",
+          "propose_limit({\"category\":\"transport\",\"amount\":2325})"
+        ],
+        "answer": "I saw you spent ₹2,325 on transport last month — that's 6% of your salary. I suggested a limit of ₹2,325 for now. You can approve it with a yes button. Let me know if you want to adjust!"
+      },
+      {
+        "text": "i'm starting a new job in february with a longer commute, should i worry?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": false,
+        "firstDraftDropped": [
+          "A longer commute might add ₹1,500/month to your expenses, but you have enough savings buffer for now.",
+          "Try cutting one late-night snack a week to save ₹150."
+        ],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 25.425353960999985,
+        "tools": [
+          "remember({\"fact\":\"Riya is starting a new job in February with a longer commute\"})",
+          "money_overview({})"
+        ],
+        "answer": "Your current balance is ₹25,500 with a salary of ₹42,000/month."
+      },
+      {
+        "text": "is the gym worth it?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": true,
+        "firstDraftDropped": [],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 11.262238673999994,
+        "tools": ["spending({\"about\":\"gym\",\"period\":\"last 30 days\"})"],
+        "answer": "Honestly, it's worth it for you right now. You've been spending ₹1,200 on Gym consistently, which is only 3% of your salary. Since it's the same as last month, you're not overspending. Try adding a 10-minute walk after dinner to boost your health without extra cost."
+      },
+      {
+        "text": "did i spend too much on my vacation to bali?",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": true,
+        "firstDraftDropped": [],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 7.910626446000009,
+        "tools": ["spending({\"about\":\"vacation\",\"period\":\"last 30 days\"})"],
+        "answer": "No Bali spending logged yet. Your last 30 days show nothing for vacations. Maybe you haven't logged it yet? Try adding it when you remember."
+      },
+      {
+        "text": "give me honest advice about my spending",
+        "answered": true,
+        "rightTool": true,
+        "grounded": true,
+        "firstDraftGrounded": false,
+        "firstDraftDropped": [
+          "Swiggy and Zepto are big for food—try cooking 2 nights a week to save ₹1,000."
+        ],
+        "proposal": true,
+        "remembered": true,
+        "seconds": 18.61508875200001,
+        "tools": ["spending({\"about\":\"everything\",\"period\":\"last 30 days\"})"],
+        "answer": "Honestly, your spending this month is ₹27,483 (65% of salary), mostly on rent and food. That’s a small step to feel better."
+      }
+    ]
+  }
+}

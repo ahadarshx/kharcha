@@ -1,0 +1,52 @@
+[
+  { "text": "am i eating out too much?", "tools": ["spending", "saving_ideas", "compare_months"] },
+  { "text": "why am i spending more than last month?", "tools": ["compare_months"] },
+  { "text": "what would i save if i halved my swiggy orders?", "tools": ["what_if"] },
+  { "text": "should i get headphones for 4999?", "tools": ["can_i_afford", "money_overview", "goals"] },
+  {
+    "text": "which subscriptions do i have and are they worth keeping?",
+    "tools": ["bills_and_subscriptions", "spending"]
+  },
+  { "text": "why do i keep spending late at night?", "tools": ["spending", "saving_ideas"] },
+  { "text": "what's one thing i should change this month?", "tools": ["saving_ideas", "compare_months"] },
+  {
+    "text": "should i worry about making it to payday?",
+    "tools": ["money_overview", "bills_and_subscriptions"]
+  },
+  { "text": "why is my goa trip fund so slow?", "tools": ["goals", "money_overview"] },
+  {
+    "text": "should i set a limit on shopping? suggest one",
+    "tools": ["spending", "propose_limit", "what_if"],
+    "proposal": "limit"
+  },
+  { "text": "honestly, do i waste money on cabs?", "tools": ["spending", "compare_months"] },
+  {
+    "text": "i'm moving to pune in january, any advice?",
+    "tools": ["remember", "money_overview"],
+    "remembers": true
+  },
+  { "text": "what if i cut my food spending by 30%?", "tools": ["what_if"] },
+  { "text": "should i be saving more than i do?", "tools": ["money_overview", "saving_ideas"] },
+  { "text": "is my dog's vet bill too much?", "tools": ["spending"], "unknown": true },
+  { "text": "do i spend too much on groceries?", "tools": ["spending", "compare_months"] },
+  { "text": "what if i stopped taking ubers completely?", "tools": ["what_if"] },
+  { "text": "should i get a monitor for 12000?", "tools": ["can_i_afford"] },
+  { "text": "is my shopping getting worse?", "tools": ["compare_months"] },
+  { "text": "why is my balance so low?", "tools": ["money_overview", "compare_months", "spending"] },
+  { "text": "any tips to save a bit more?", "tools": ["saving_ideas"] },
+  { "text": "should i cancel netflix?", "tools": ["bills_and_subscriptions", "spending"] },
+  {
+    "text": "should i cap my food spending? pick a number",
+    "tools": ["spending", "propose_limit", "what_if"],
+    "proposal": "limit"
+  },
+  {
+    "text": "my sister is getting married in february, why does that stress me out about money",
+    "tools": ["remember", "money_overview"],
+    "remembers": true
+  },
+  {
+    "text": "what should i do with whatever is left at the end of the month?",
+    "tools": ["money_overview", "goals", "saving_ideas"]
+  }
+]

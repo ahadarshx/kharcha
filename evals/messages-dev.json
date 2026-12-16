@@ -1,0 +1,155 @@
+[
+  { "text": "220 biryani from hdfc", "spends": [[220, "Food", "HDFC", 0]] },
+  { "text": "75 metro cash", "spends": [[75, "Transport", "Cash", 0]] },
+  { "text": "640 zepto from sbi yesterday", "spends": [[640, "Groceries", "SBI", 1]] },
+  { "text": "paid 1499 for shoes on hdfc 3 days ago", "spends": [[1499, "Shopping", "HDFC", 3]] },
+  { "text": "grabbed coffee with a friend, came to 340, paid by hdfc", "spends": [[340, "Food", "HDFC", 0]] },
+  {
+    "text": "auto to office was 85 and lunch 150, both cash",
+    "spends": [
+      [85, "Transport", "Cash", 0],
+      [150, "Food", "Cash", 0]
+    ]
+  },
+  {
+    "text": "spent 499 on a tshirt, 60 on chai and 220 on an uber from sbi",
+    "spends": [
+      [499, "Shopping", "SBI", 0],
+      [60, "Food", "SBI", 0],
+      [220, "Transport", "SBI", 0]
+    ]
+  },
+  {
+    "text": "i think i paid around 900 for medicines yesterday using hdfc",
+    "spends": [[900, "Health", "HDFC", 1]]
+  },
+  {
+    "text": "movie tickets 560 last night, popcorn was another 380",
+    "spends": [
+      [560, "Fun", null, 1],
+      [380, "Food", null, 1]
+    ]
+  },
+  { "text": "wifi bill 599 hdfc", "spends": [[599, "Bills", "HDFC", 0]] },
+  { "text": "kal 250 ka petrol dalwaya sbi se", "spends": [[250, "Transport", "SBI", 1]] },
+  { "text": "aaj sabzi pe 130 kharch hua cash me", "spends": [[130, "Groceries", "Cash", 0]] },
+  { "text": "dost ke saath dinner kiya 780 hdfc se", "spends": [[780, "Food", "HDFC", 0]] },
+  { "text": "parso 1200 ka kurta liya", "spends": [[1200, "Shopping", null, 2]] },
+  { "text": "doctor ko 500 diye cash", "spends": [[500, "Health", "Cash", 0]] },
+  {
+    "text": "rickshaw 40, chai samosa 35, sab cash",
+    "spends": [
+      [40, "Transport", "Cash", 0],
+      [35, "Food", "Cash", 0]
+    ]
+  },
+  { "text": "1.2k on groceries from sbi", "spends": [[1200, "Groceries", "SBI", 0]] },
+  { "text": "bought a keyboard for 2,350.50 with hdfc", "spends": [[2350.5, "Shopping", "HDFC", 0]] },
+  { "text": "gym renewal 1200 on 14 nov hdfc", "spends": [[1200, "Health", "HDFC", 6]] },
+  { "text": "on 12/11/26 i spent 310 at a cafe, sbi", "spends": [[310, "Food", "SBI", 8]] },
+  { "text": "spotify charged me 119 again on hdfc", "spends": [[119, "Subscriptions", "HDFC", 0]] },
+  {
+    "text": "ate out twice today, 180 at noon and 420 at night, hdfc for both",
+    "spends": [
+      [180, "Food", "HDFC", 0],
+      [420, "Food", "HDFC", 0]
+    ]
+  },
+  { "text": "haircut 150 cash", "spends": [[150, null, "Cash", 0]] },
+  { "text": "my cousin's wedding gift was 2100, sbi", "spends": [[2100, null, "SBI", 0]] },
+  {
+    "text": "okay so today was expensive. 95 for breakfast, then 260 for a cab, and then i lost it and spent 1800 on a jacket. all hdfc",
+    "spends": [
+      [95, "Food", "HDFC", 0],
+      [260, "Transport", "HDFC", 0],
+      [1800, "Shopping", "HDFC", 0]
+    ]
+  },
+  { "text": "got my salary, 42k in hdfc", "spends": [[42000, "Income", "HDFC", 0, "in"]] },
+  { "text": "rahul paid me back 600 on sbi", "spends": [[600, "Income", "SBI", 0, "in"]] },
+  { "text": "myntra refunded 799 to hdfc yesterday", "spends": [[799, "Income", "HDFC", 1, "in"]] },
+  { "text": "took out 2000 from the hdfc atm", "actions": ["move"] },
+  { "text": "shifted 5k from sbi to hdfc", "actions": ["move"] },
+  { "text": "hdfc balance is 17,250", "actions": ["balance"] },
+  { "text": "i have 640 left in cash now", "actions": ["balance"] },
+  {
+    "text": "spent 200 on lunch from hdfc and the balance there is 18250 now",
+    "spends": [[200, "Food", "HDFC", 0]],
+    "actions": ["balance"]
+  },
+  { "text": "how much did i spend on food this month", "actions": ["howmuch"] },
+  { "text": "what's the total i've given to uber so far", "actions": ["howmuch"] },
+  { "text": "when was the last time i went to pvr", "actions": ["when"] },
+  { "text": "can i buy a 60k phone", "actions": ["afford"] },
+  { "text": "been eyeing a ps5 for 55k, good idea?", "actions": ["afford"] },
+  { "text": "help me make a budget", "actions": ["plan"] },
+  { "text": "i want to put away 8k every month", "actions": ["goal"] },
+  { "text": "need 40k for a ladakh trip by june", "actions": ["goal"] },
+  { "text": "from now on zepto counts as groceries", "actions": ["category"] },
+  { "text": "don't let me spend more than 5000 on shopping a month", "actions": ["category"] },
+  { "text": "the uber was 180 not 220", "actions": ["fix"] },
+  { "text": "delete the netflix entry", "actions": ["fix"] },
+  { "text": "you counted the metro twice", "actions": ["fix"] },
+  { "text": "how am i doing this month", "actions": ["month"] },
+  { "text": "why does my money vanish by the 20th", "actions": ["ask"] },
+  { "text": "i feel like i'm terrible with money", "actions": ["ask"] },
+  { "text": "is it normal to spend this much on swiggy", "actions": ["ask"] },
+  { "text": "130 dosa sbi", "spends": [[130, "Food", "SBI", 0]] },
+  { "text": "picked up vegetables for 210, gave cash", "spends": [[210, "Groceries", "Cash", 0]] },
+  {
+    "text": "ola to the airport set me back 860 on hdfc yesterday",
+    "spends": [[860, "Transport", "HDFC", 1]]
+  },
+  {
+    "text": "new jeans 1899 hdfc, socks 250 cash",
+    "spends": [
+      [1899, "Shopping", "HDFC", 0],
+      [250, "Shopping", "Cash", 0]
+    ]
+  },
+  { "text": "electricity came to 1,340 this time, paid from sbi", "spends": [[1340, "Bills", "SBI", 0]] },
+  { "text": "two days ago i had pizza for 450, hdfc", "spends": [[450, "Food", "HDFC", 2]] },
+  { "text": "bhai ko 300 ka recharge karaya sbi se", "spends": [[300, "Bills", "SBI", 0]] },
+  { "text": "kal raat 600 ka khana mangwaya hdfc se", "spends": [[600, "Food", "HDFC", 1]] },
+  {
+    "text": "parking 50 aur petrol 500, dono hdfc",
+    "spends": [
+      [50, "Transport", "HDFC", 0],
+      [500, "Transport", "HDFC", 0]
+    ]
+  },
+  { "text": "bus ticket home cost 740 on 9 nov, sbi", "spends": [[740, "Transport", "SBI", 11]] },
+  { "text": "youtube premium 149 hdfc", "spends": [[149, "Subscriptions", "HDFC", 0]] },
+  { "text": "went bowling, 650 down. used hdfc", "spends": [[650, "Fun", "HDFC", 0]] },
+  {
+    "text": "face wash 275.50 and a charger 899 from hdfc",
+    "spends": [
+      [275.5, "Shopping", "HDFC", 0],
+      [899, "Shopping", "HDFC", 0]
+    ]
+  },
+  { "text": "blood test was 1.1k, paid cash", "spends": [[1100, "Health", "Cash", 0]] },
+  { "text": "just lost 200 rupees on the street lol, cash", "spends": [[200, null, "Cash", 0]] },
+  { "text": "priya sent me 350 for her share, it's in sbi", "spends": [[350, "Income", "SBI", 0, "in"]] },
+  {
+    "text": "freelance payment of 8500 landed in hdfc yesterday",
+    "spends": [[8500, "Income", "HDFC", 1, "in"]]
+  },
+  { "text": "withdrew 1500 from sbi", "actions": ["move"] },
+  { "text": "sbi shows 5,820 right now", "actions": ["balance"] },
+  {
+    "text": "juice 70 from cash, and i've got 780 cash left",
+    "spends": [[70, "Food", "Cash", 0]],
+    "actions": ["balance"]
+  },
+  { "text": "total spent on groceries last month?", "actions": ["howmuch"] },
+  { "text": "when did i last pay the gym", "actions": ["when"] },
+  { "text": "is a 35k tablet something i can afford", "actions": ["afford"] },
+  { "text": "make me a monthly budget please", "actions": ["plan"] },
+  { "text": "start setting aside 4000 a month", "actions": ["goal"] },
+  { "text": "cap my food at 6500 per month", "actions": ["category"] },
+  { "text": "put uber under transport always", "actions": ["category"] },
+  { "text": "remove the last one, i never bought that", "actions": ["fix"] },
+  { "text": "where is all my money going every month", "actions": ["ask"] },
+  { "text": "i got a new job, starting in march!", "actions": ["ask"] }
+]
