@@ -122,7 +122,7 @@ export function readSubject(w) {
 }
 
 export const ADVICE_WORDS =
-  /\b(?:where (?:is|does|do|did) (?:all )?my money|too much|too many|should|shouldn'?t|why|what if|honest(?:ly)?|advice|advise|tips?|better|worth it|bad idea|good idea)\b/;
+  /\b(?:where (?:is|does|do|did) (?:all )?my money|too much|too many|should|shouldn'?t|why|what if|honest(?:ly)?|advice|advise|tips?|better|worth it|suggest|bad idea|good idea)\b/;
 
 export const SMALL_TALK =
   /^(?:hi+|hey+|hello|thanks?(?: you)?|thank you|ok(?:ay)?|cool|nice|great|bye|good (?:morning|night|evening))\b[\s\w]{0,12}[!.]*$/;

@@ -1,5 +1,6 @@
 import { bindSpendCard, savedHtml, spendCard } from './cards.js';
 import { addUserMessage, reply } from './messages.js';
+import { guess } from '../ai/learner.js';
 import { categoryFor } from '../finance/categories.js';
 import { addEntry, balanceIsNewer, entryTime, movesBalance, snapshot } from '../finance/ledger.js';
 import { accountWords, accountsIn, escapeRegExp } from '../language/accounts.js';
@@ -82,11 +83,13 @@ function askNext() {
           .map((x) => `the ${escapeHtml(x.merchant.toLowerCase())}`),
       ),
     ],
+    usual = i.dir === 'out' && guess('account', { merchant: i.merchant, amt: i.amt }),
+    usualFirst = state.accounts.map((a) => a.id).sort((a, b) => (b === usual) - (a === usual)),
     names = all.length > 2 ? 'these' : all.join(' and ');
   return html`<p>
       ${i.dir === 'in' ? `Which account did ${names} go into?` : `Which account paid for ${names}?`}
     </p>
-    ${chips(state.accounts.map((a) => a.id))}`;
+    ${chips(usualFirst)}`;
 }
 
 export function finishLogging(intro, after) {

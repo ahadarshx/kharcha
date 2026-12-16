@@ -1,5 +1,9 @@
-import { state } from '../state.js';
+import { amountsIn } from '../language/amounts.js';
+import { CATEGORIES, LIMITS, state } from '../state.js';
+import { spendByCategory } from '../finance/engine.js';
+import { rupees } from '../lib/format.js';
 import { checkFigures } from './grounding.js';
+import { aboutUser } from './learning.js';
 import { TOOLS, runTool } from './tools.js';
 
 const MAX_STEPS = 5;
@@ -63,13 +67,15 @@ const EXAMPLE = `Example of the steps, for someone else who asked "do i order in
 2. The result says they spent A, which is B of salary, mostly at shop C.
 3. {"thought":"C is most of it. I can answer.","action":{"tool":"answer","args":{"text":"Honestly, yes. Food took A last month, B of your salary, and most of that was C. Pick two nights a week to cook and you'll feel the difference."}}}`;
 
-const systemPrompt = () =>
+const systemPrompt = (noticed) =>
   [
     PERSONA,
     `Tools:\n${toolList()}\nanswer(text): reply to the user`,
     EXAMPLE,
     `Today is ${state.now.toDateString()}.${state.userName ? ` The user is called ${state.userName}.` : ''}`,
     state.memory.length && `What they've told you before:\n${state.memory.map((m) => `- ${m}`).join('\n')}`,
+    noticed.length &&
+      `What you've noticed about them. Use it only when it fits the question:\n${noticed.map((m) => `- ${m}`).join('\n')}`,
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -78,28 +84,88 @@ const systemPrompt = () =>
 const withoutGreeting = (text) =>
   text.replace(/^(?:hey|hi|hello)\b[^.,!?]{0,20}[.,!]\s*(\w)/i, (_, first) => first.toUpperCase());
 
+const ASKS_FOR_LIMIT = /\b(?:suggest|what|which|should|pick|set|give)\b.*\b(?:limit|cap)\b/i;
+const NUDGE =
+  'They want an actual limit. Call what_if about the whole category with a 10 to 20 percent cut, then propose_limit with the "after" amount.';
+
+// a limit offered only in words still gets its yes button
+function limitIn(text, question, trace) {
+  const sentence = text.split(/(?<=[.!?])\s+/).find((s) => /\b(?:limit|cap)/i.test(s) && /₹/.test(s));
+  if (!sentence || !(ASKS_FOR_LIMIT.test(question) || /\b(?:suggest|try|set|how about)/i.test(sentence)))
+    return null;
+  // a figure about one shop isn't a limit for its whole category
+  if (state.entries.some((t) => t.merchant && sentence.toLowerCase().includes(t.merchant.toLowerCase())))
+    return null;
+  const places = [sentence, question, ...trace.map((t) => t.args.about || '')];
+  const named = (words) => Object.keys(CATEGORIES).find((c) => words.toLowerCase().includes(c.toLowerCase()));
+  const category = places.map(named).find(Boolean);
+  const near =
+    sentence.match(/\b(?:limit|cap)\w*\b[^₹]*(₹[\d,]+)/i) || sentence.match(/(₹[\d,]+)[^₹]*\b(?:limit|cap)/i);
+  const amount = near && amountsIn(near[1])[0];
+  return category && amount !== LIMITS[category] ? { category, amount } : null;
+}
+
+// when the model can't manage it, 15 percent under what they spend now
+function ownLimit(question) {
+  const category = Object.keys(CATEGORIES).find((c) => question.toLowerCase().includes(c.toLowerCase()));
+  const spent = category && Math.round(spendByCategory(state.last30)[category] || 0);
+  const amount = Math.round((spent * 0.85) / 10) * 10;
+  if (!amount) return null;
+  const { proposal } = runTool('propose_limit', { category, amount }, { evidence: `${amount}`, question });
+  if (!proposal) return null;
+  return {
+    text: `You spent ${rupees(spent)} on ${category.toLowerCase()} in the last 30 days. I'd try ${rupees(amount)}, about 15% less.`,
+    proposals: [proposal],
+  };
+}
+
+const CLAIMS_DONE =
+  /\b(?:i|you|we)['’]?(?:ve| have) (?:just |now )?set\b|\b(?:i|we) (?:just )?set\b|\b(?:limit|target|goal) (?:(?:is|has been) (?:now )?)?set (?:at|to)\b|\bnotif/i;
+
+// nothing is set until they press yes, so never say that it is
+const withoutClaims = (text) =>
+  text
+    .split(/(?<=[.!?])\s+/)
+    .filter((s) => !CLAIMS_DONE.test(s))
+    .join(' ') || "Here's what I'd try.";
+
 // chat(messages, schema) resolves to the model's json text, so tests can pass in a fake one
 export async function runAgent(question, { chat, history = [], onStep = () => {} }) {
   const earlier = history.map((t) => `${t.role === 'user' ? 'User' : 'You'}: ${t.content}`).join('\n');
+  const noticed = aboutUser();
   const messages = [
-    { role: 'system', content: systemPrompt() },
+    { role: 'system', content: systemPrompt(noticed) },
     { role: 'user', content: earlier ? `Earlier:\n${earlier}\n\nNow: ${question}` : question },
   ];
   const trace = [];
   const proposals = [];
-  let evidence = [question, earlier, ...state.memory].join('\n');
+  let evidence = [question, earlier, ...state.memory, ...noticed].join('\n');
   let corrected = null;
+  let nudged = false;
 
   for (let turn = 0; turn <= MAX_STEPS + 1; turn++) {
-    const mustAnswer = turn >= MAX_STEPS || corrected;
-    const schema = turn === 0 ? LOOK_UP : mustAnswer ? ANSWER_ONLY : ANY_STEP;
+    const mustAnswer = turn >= MAX_STEPS || (corrected && !nudged);
+    const schema =
+      turn === 0 || messages.at(-1).content === NUDGE ? LOOK_UP : mustAnswer ? ANSWER_ONLY : ANY_STEP;
     const reply = await chat(messages, schema);
     const { action } = JSON.parse(reply);
     messages.push({ role: 'assistant', content: reply });
 
     if (action.tool === 'answer') {
       const { text, dropped } = checkFigures(withoutGreeting(action.args.text), evidence);
-      if (!dropped.length || corrected) return { text, trace, proposals, corrected, dropped };
+      if (!dropped.length || corrected) {
+        const limit = !proposals.length && limitIn(text, question, trace);
+        const offer = limit && runTool('propose_limit', limit, { evidence, question, trace }).proposal;
+        if (offer) proposals.push(offer);
+        if (!proposals.length && ASKS_FOR_LIMIT.test(question) && !nudged && turn < MAX_STEPS) {
+          nudged = true;
+          messages.push({ role: 'user', content: NUDGE });
+          continue;
+        }
+        const own = !proposals.length && ASKS_FOR_LIMIT.test(question) && ownLimit(question);
+        if (own) return { ...own, trace, corrected, dropped };
+        return { text: proposals.length ? withoutClaims(text) : text, trace, proposals, corrected, dropped };
+      }
       corrected = dropped;
       messages.push({
         role: 'user',
@@ -111,7 +177,7 @@ export async function runAgent(question, { chat, history = [], onStep = () => {}
     const repeated = trace.some((t) => t.tool === action.tool && sameArgs(t.args, action.args));
     const result = repeated
       ? { error: 'you already have this result, so answer now' }
-      : runTool(action.tool, action.args, { evidence, question });
+      : runTool(action.tool, action.args, { evidence, question, trace });
     if (!repeated) trace.push({ tool: action.tool, args: action.args, result });
     if (result.proposal) proposals.push(result.proposal);
     if (!result.error) onStep(TOOLS[action.tool].label(action.args));

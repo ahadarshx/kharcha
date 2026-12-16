@@ -1,4 +1,6 @@
 import { warmUpModel } from '../ai/extract.js';
+import { trackRecord } from '../ai/learner.js';
+import { habits } from '../ai/learning.js';
 import { api } from '../lib/api.js';
 import { $ } from '../lib/dom.js';
 import { escapeHtml, html, icon } from '../lib/markup.js';
@@ -16,6 +18,25 @@ const memoryRow = (note, i) =>
     ><button class="sqr" data-act="forget" data-i="${i}" aria-label="Forget this">${icon('i-x')}</button>
   </div>`;
 
+function learnedRows() {
+  const choices = Object.entries(state.choices).map(([key, { yes, no }]) =>
+    yes >= no ? `You like ${key}` : `You'd rather not hear about ${key}`,
+  );
+  const scores = ['category', 'account', 'shop']
+    .map((target) => [target, trackRecord(target)])
+    .filter(([, { right, wrong }]) => right + wrong)
+    .map(([target, { right, wrong }]) => `Guessing the ${target}: right ${right} of ${right + wrong} times`);
+  const rows = [...habits(), ...choices, ...scores];
+  if (!rows.length) return [];
+  return [
+    '<hr><p class="ph">What I\'ve noticed</p>',
+    ...rows.map((row) => `<div class="status"><span>${escapeHtml(row)}</span></div>`),
+    choices.length || state.style.count
+      ? '<button class="btn ghost" data-act="relearn">Forget my choices</button>'
+      : '',
+  ];
+}
+
 export function renderStatus() {
   const { models = {}, ollama, quick, deep, vision, voice } = state.status;
   const problem = ollama ? 'Not installed' : 'Ollama is off';
@@ -26,6 +47,7 @@ export function renderStatus() {
     statusRow('Voice', 'Whisper, offline', voice, 'Not installed'),
     state.memory.length ? '<hr><p class="ph">What I remember</p>' : '',
     ...state.memory.map(memoryRow),
+    ...learnedRows(),
   ].join('');
 }
 

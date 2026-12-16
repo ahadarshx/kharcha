@@ -1,4 +1,5 @@
 import { interpret } from '../ai/interpret.js';
+import { noticeStyle } from '../ai/learning.js';
 import { tick } from '../finance/engine.js';
 import { findRepeats } from '../finance/ledger.js';
 import { REPEAT_WORDS, goalCommand, parseBalance } from '../language/commands.js';
@@ -75,6 +76,7 @@ async function respond(text, attachments, exact) {
   }
   if (SMALL_TALK.test(said)) return reply(() => replySmallTalk(said));
 
+  if (!exact) noticeStyle(text);
   let bubble = addAssistantMessage();
   $('.mark', bubble).classList.add('busy');
   const chat = state.status.quick ? askModel('quick') : null;

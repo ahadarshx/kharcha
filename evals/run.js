@@ -27,6 +27,8 @@ function loadSample() {
     wishes: meta.wishes,
     profile: meta.profile,
     memory: [],
+    choices: {},
+    style: {},
   });
   Object.assign(LIMITS, meta.limits);
   tick(NOW);

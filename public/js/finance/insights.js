@@ -1,3 +1,4 @@
+import { isUnwanted, liking } from '../ai/learning.js';
 import { everydaySpends, spendByCategory, sumOf } from './engine.js';
 import { rupees } from '../lib/format.js';
 import { DAY, inRange } from '../lib/time.js';
@@ -10,7 +11,7 @@ export function savingIdeas() {
   const late = m30.filter((t) => t.at.getHours() >= 22);
   if (late.length >= 3)
     list.push({
-      id: 'late',
+      key: 'less late-night spending',
       title: 'Late-night spending',
       gain: r10(sumOf(late) / 2),
       f: { range: '30', late: true },
@@ -24,7 +25,7 @@ export function savingIdeas() {
     .sort((a, b) => sumOf(b[1]) - sumOf(a[1]))[0];
   if (often)
     list.push({
-      id: 'often',
+      key: `less ${often[0]}`,
       title: `${often[0]} adds up`,
       gain: r10(sumOf(often[1]) * 0.3),
       f: { range: '30', q: often[0] },
@@ -34,7 +35,7 @@ export function savingIdeas() {
   const regret = state.entries.filter((t) => inRange(t, state.last30) && t.worth === 'no');
   if (regret.length >= 2)
     list.push({
-      id: 'regret',
+      key: 'skipping regretted spends',
       title: 'Things you regretted',
       gain: r10(sumOf(regret)),
       f: { range: '30', regret: true },
@@ -50,7 +51,7 @@ export function savingIdeas() {
   ];
   if (subs.length >= 2)
     list.push({
-      id: 'subs',
+      key: 'cancelling subscriptions',
       title: `${subs.length} subscriptions`,
       gain: Math.min(...subs.map((t) => t.amt)),
       f: { range: 'all', cats: ['Subscriptions'] },
@@ -67,13 +68,17 @@ export function savingIdeas() {
     .sort((a, b) => b[1] - was[b[0]] - (a[1] - was[a[0]]))[0];
   if (up)
     list.push({
-      id: 'up',
+      key: `less ${up[0].toLowerCase()}`,
       title: `More on ${up[0].toLowerCase()} than usual`,
       gain: r10(up[1] - was[up[0]]),
       f: { cats: [up[0]] },
       ask: `Why is my ${up[0].toLowerCase()} spending up?`,
       body: `${rupees(up[1])} so far this month, against ${rupees(was[up[0]])} by this point last month.`,
     });
-  list.sort((a, b) => b.gain - a.gain).splice(3);
-  return { list, total: list.reduce((s, f) => s + f.gain, 0), lateSum: sumOf(late) };
+  // the biggest saving comes first, unless their past answers say they won't do it
+  const wanted = list
+    .filter((x) => !isUnwanted(x.key))
+    .sort((a, b) => b.gain * liking(b.key) - a.gain * liking(a.key))
+    .slice(0, 3);
+  return { list: wanted, total: wanted.reduce((s, f) => s + f.gain, 0), lateSum: sumOf(late) };
 }

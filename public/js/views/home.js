@@ -1,3 +1,4 @@
+import { likelySpend } from '../ai/learning.js';
 import { everydaySpends, moneySummary, spentInCategory } from '../finance/engine.js';
 import { savingIdeas } from '../finance/insights.js';
 import { $, app } from '../lib/dom.js';
@@ -31,7 +32,13 @@ export function renderHome() {
         : 'Anything else today?';
 
   const ctx = [];
-  if (h >= 19 && !today.some((t) => t.cat === 'Food' && t.at.getHours() >= 18))
+  const likely = likelySpend();
+  if (likely)
+    ctx.push([
+      `${likely.merchant} ${rupees(likely.amount)}?`,
+      `data-prefill="${escapeHtml(`${likely.amount} ${likely.merchant} from ${likely.account}`)}"`,
+    ]);
+  else if (h >= 19 && !today.some((t) => t.cat === 'Food' && t.at.getHours() >= 18))
     ctx.push(['Log dinner', 'data-prefill="Dinner "']);
   const stale = state.accounts.find((a) => a.id !== 'Cash' && (state.now - a.when) / DAY > 3);
   if (stale) ctx.push([`Update ${stale.id}`, `data-prefill="${stale.id} balance is "`]);

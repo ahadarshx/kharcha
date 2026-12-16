@@ -20,6 +20,8 @@ export const currentMeta = () => ({
   wishes: state.wishes,
   profile: state.profile,
   memory: state.memory,
+  choices: state.choices,
+  style: state.style,
 });
 
 const replaceContents = (o, n) => {
@@ -34,6 +36,8 @@ export function loadMeta(m) {
   state.rules = m.rules || [];
   state.profile = m.profile || {};
   state.memory = m.memory || [];
+  state.choices = m.choices || {};
+  state.style = m.style || {};
   state.accounts = (m.accts || []).map((a) => ({ ...a, when: a.when && new Date(a.when) }));
   if (m.cats) replaceContents(CATEGORIES, m.cats);
   replaceContents(CUSTOM_COLORS, m.custom || {});

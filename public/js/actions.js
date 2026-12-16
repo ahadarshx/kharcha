@@ -1,4 +1,5 @@
-import { applyProposal } from './chat/agent.js';
+import { forgetLearning, recordChoice } from './ai/learning.js';
+import { applyProposal, refuseProposal } from './chat/agent.js';
 import { prefill, renderAttachments } from './chat/composer.js';
 import { keepChat, newChat, openChat, renderHistory } from './chat/history.js';
 import { send } from './chat/router.js';
@@ -13,10 +14,11 @@ import { LIMITS, accountById, state } from './state.js';
 import { renderCategories, setRowOpen } from './views/categories.js';
 import { renderGoals } from './views/goals.js';
 import { renderHome } from './views/home.js';
+import { renderInsights } from './views/insights.js';
 import { addAccountRow, nextOnboardingStep } from './views/onboarding.js';
 import { closePopover, goTo, openPalette, showView, toggleSide } from './views/shell.js';
 import { closeDetail, filtered, openDetail, renderSpends, resetFilters, syncInputs } from './views/spends.js';
-import { forget } from './views/status.js';
+import { forget, renderStatus } from './views/status.js';
 
 const selectedEntry = () => state.entries.find((t) => t.id === state.selectedId);
 
@@ -55,7 +57,24 @@ const ACTIONS = {
     settleProposal(button, 'Done');
   },
 
-  decline: (button) => settleProposal(button, 'Skipped'),
+  decline(button) {
+    refuseProposal(button.closest('.card'));
+    settleProposal(button, 'Skipped');
+  },
+
+  // one tap here is clear enough to hide the idea
+  notforme(button) {
+    recordChoice(button.dataset.key, 'no');
+    recordChoice(button.dataset.key, 'no');
+    renderInsights();
+    renderHome();
+  },
+
+  relearn() {
+    forgetLearning();
+    renderStatus();
+    renderHome();
+  },
 
   older() {
     const shown = $$('#hist [data-chat]').length;

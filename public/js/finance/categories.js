@@ -1,3 +1,4 @@
+import { guess } from '../ai/learner.js';
 import { titleCase } from '../lib/format.js';
 import { CATEGORIES, CAT_WORDS, CUSTOM_COLORS, EVERYDAY, FIXED, LIMITS, SWATCHES, state } from '../state.js';
 
@@ -52,9 +53,16 @@ export function deleteCategory(c) {
   EVERYDAY.delete(c);
 }
 
+// what you filed this kind of thing under before
+function learnedCategory(merchant) {
+  const cat = guess('category', { merchant });
+  return cat !== 'Other' && cat in CATEGORIES && cat;
+}
+
 export const categoryFor = (words, dir) =>
   dir === 'in'
     ? 'Income'
     : (!FIXED.has(findCategory(words)) && findCategory(words)) ||
       state.rules.find((r) => words.toLowerCase().includes(r.match))?.cat ||
+      learnedCategory(words) ||
       (CAT_WORDS.find(([re]) => re.test(words.toLowerCase())) || [, 'Other'])[1];

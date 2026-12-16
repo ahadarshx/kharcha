@@ -21,6 +21,11 @@ export const shortDate = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 export const timeLabel = (d) =>
   d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
 
+export const hourLabel = (hour) => {
+  const h = Math.round(hour) % 24;
+  return `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
+};
+
 export const dayLabel = (d) => {
   const k = Math.round((state.today - startOfDay(d)) / DAY);
   return k === 0

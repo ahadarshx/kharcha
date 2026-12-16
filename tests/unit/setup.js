@@ -29,6 +29,8 @@ export function reset(more = {}) {
     wishes: [],
     rules: [],
     memory: [],
+    choices: {},
+    style: {},
     profile: {},
     saveGoal: 0,
     userName: 'Riya',

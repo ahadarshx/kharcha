@@ -1,4 +1,6 @@
 import { runAgent } from '../ai/agent.js';
+import { recordChoice } from '../ai/learning.js';
+import { limitKey } from '../ai/tools.js';
 import { api } from '../lib/api.js';
 import { rupees, shortDate } from '../lib/format.js';
 import { escapeHtml, html, plainMarkdown } from '../lib/markup.js';
@@ -11,12 +13,15 @@ export const askModel = (model) => {
   return async (messages, format) => (await api('/api/ai', { model, messages, format })).content;
 };
 
+// each key is how the suggestion reads in "they said yes to: ..."
 const PROPOSALS = {
   limit: {
+    key: limitKey,
     title: (p) => `Limit ${p.category} to ${rupees(p.amount)} a month?`,
     apply: (p) => (LIMITS[p.category] = p.amount),
   },
   target: {
+    key: () => 'a savings target',
     title: (p) => `Save ${rupees(p.amount)} a month?`,
     apply(p) {
       state.saveGoal = p.amount;
@@ -24,6 +29,7 @@ const PROPOSALS = {
     },
   },
   goal: {
+    key: () => 'a new goal',
     title: (p) =>
       `Start a goal: ${p.name}, ${rupees(p.amount)}${p.by ? ` by ${shortDate(new Date(p.by))}` : ''}?`,
     apply: (p) =>
@@ -49,6 +55,12 @@ const proposalCard = (p) =>
 export function applyProposal(card) {
   const p = JSON.parse(card.dataset.proposal);
   PROPOSALS[p.kind].apply(p);
+  recordChoice(PROPOSALS[p.kind].key(p), 'yes');
+}
+
+export function refuseProposal(card) {
+  const p = JSON.parse(card.dataset.proposal);
+  recordChoice(PROPOSALS[p.kind].key(p), 'no');
 }
 
 const isEcho = (answer, question) => {

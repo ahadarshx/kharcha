@@ -22,17 +22,28 @@ question → agent picks a tool → code does the maths → figures checked → 
 - ask "can i buy a 60k laptop?" and get a plan from your balance, salary and bills
 - an agent with 12 tools that looks things up, compares months and works out what-ifs
 - it suggests limits and goals, but nothing changes until you press yes
-- remembers what you tell it, in a list you can see and clear
+- learns your habits from the first entry, and remembers what you tell it
 - understands Hinglish, finds double entries, reads bank SMS (Kotak, Bank of Baroda) and statement CSVs
 - no account, no cloud, no API key
 
 ## How the agent works
 
-A tool-calling loop in about 120 lines, with no framework. The model only picks tools and writes the reply; ordinary code does every sum.
+A tool-calling loop in under 200 lines, with no framework. The model only picks tools and writes the reply; ordinary code does every sum.
 
 - a JSON schema is enforced while the model writes, so every step is a valid tool call
 - the first step has to be a lookup, and it gets five at most
 - an amount or percentage that isn't in a tool result sends the answer back once, then that sentence is cut
+
+## How it learns
+
+A small naive Bayes model is trained on your own entries, on your laptop. It retrains on every new entry, edit or delete, so there is nothing to tune as 4 entries become 400.
+
+- guesses the category, the account you'd use, and what you're about to log at this time of day
+- "something new" always competes with what it knows, so one entry can't make it sure of everything
+- it replays your past entries to score its own guesses, picks how quickly to forget old habits, and goes quiet where it keeps missing
+- two refusals and it stops suggesting that; replies follow how you write, including Hinglish
+
+Open your name in the sidebar to see what it has noticed and how often it was right.
 
 ## Results
 
@@ -40,13 +51,13 @@ A tool-calling loop in about 120 lines, with no framework. The model only picks 
 
 | | rules only | qwen3 4b | qwen3 8b |
 |---|---:|---:|---:|
-| messages fully understood | 14/30 | 23/30 | **24/30** |
-| seconds per message | | **1.2** | 3.3 |
-| answers using only real figures | | 12/12 | 12/12 |
-| answers with a wrong claim | | **2/12** | 4/12 |
-| seconds per answer | | **14.1** | 39.1 |
+| messages fully understood | 12/30 | 26/30 | **27/30** |
+| seconds per message | | **1.0** | 2.6 |
+| answers using only looked-up figures | | 11/12 | **12/12** |
+| answers with a wrong claim | | **5/12** | 9/12 |
+| seconds per answer | | **14.1** | 47.6 |
 
-Times are medians. Wrong claims were judged by reading each answer against the data: a real figure can still be used wrongly. The 8B was slower and no better at advice, so the 4B is the default. Every answer is in [`evals/results`](evals/results).
+Times are medians. Wrong claims were judged by reading each answer against the data: a real figure can still be used wrongly. The one answer with a figure no tool returned is a limit the app worked out itself, because the model hadn't offered one. The 8B was slower and no better at advice, so the 4B is the default. Every answer is in [`evals/results`](evals/results).
 
 ## Run
 
@@ -75,7 +86,7 @@ npm run eval -- test rules quick deep               # the table above
 
 | | |
 |---|---|
-| `public/js/ai/` | the agent, its tools and the figure check |
+| `public/js/ai/` | the agent, its tools, the figure check and the learner |
 | `public/js/language/` | amounts, dates, commands, bank SMS |
 | `public/js/finance/` | balances, budgets, what you can afford |
 | `server/` | Node, SQLite, Ollama, Whisper |
@@ -83,6 +94,6 @@ npm run eval -- test rules quick deep               # the table above
 
 ## Limits
 
-It is a small test set, so treat it as a check, not a benchmark. Categories are the weakest part, mostly for Hinglish and unusual shops. The agent often suggests a limit in words without showing the yes button, and can word it as already done when nothing has changed. Voice isn't covered by the tests. Rupees only, and not financial advice.
+It is a small test set, so treat it as a check, not a benchmark. Advice is the weakest part: both models read "lunch" as all food spending, so they got lunch against night wrong, and the 8B worded a suggested limit as already set. Neither saved "my rent goes up in january" to memory. The learning is tested on made-up habits only, so how well it does on real ones shows up in the app. Voice isn't covered by the tests. Rupees only, and not financial advice.
 
 <sub>Qwen3 · Ollama · Node.js · SQLite · GSAP · Lenis · Manrope</sub>

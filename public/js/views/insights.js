@@ -57,7 +57,10 @@ export function renderInsights() {
                 <div class="acts">
                   <button class="btn" data-go="${escapeHtml(JSON.stringify({ view: 'spends', f: x.f }))}">
                     ${icon('i-list')}See them</button
-                  ><button class="btn ghost" data-say="${escapeHtml(x.ask)}">${icon('i-chat')}Ask</button>
+                  ><button class="btn ghost" data-say="${escapeHtml(x.ask)}">${icon('i-chat')}Ask</button
+                  ><button class="btn ghost" data-act="notforme" data-key="${escapeHtml(x.key)}">
+                    Not for me
+                  </button>
                 </div>
               </div>`,
           )

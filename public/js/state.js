@@ -14,6 +14,8 @@ export const state = {
   saveGoal: 0,
   profile: {},
   memory: [],
+  choices: {},
+  style: {},
   onboarded: false,
   view: 'chat',
   model: 'Quick',

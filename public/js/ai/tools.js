@@ -2,6 +2,7 @@ import { findCategory } from '../finance/categories.js';
 import { monthlyFigures, moneySummary, spendByCategory, sumOf, upcomingBills } from '../finance/engine.js';
 import { savingIdeas } from '../finance/insights.js';
 import { affordability } from '../finance/planning.js';
+import { amountsIn } from '../language/amounts.js';
 import { readDeadline } from '../language/dates.js';
 import { readPeriod, readSubject } from '../language/questions.js';
 import { wordsIn } from '../language/spends.js';
@@ -9,6 +10,7 @@ import { MONTHS, monYear, rupees, shortDate, titleCase } from '../lib/format.js'
 import { DAY, inRange } from '../lib/time.js';
 import { FIXED, LIMITS, state } from '../state.js';
 import { isGroundedAmount } from './grounding.js';
+import { isUnwanted } from './learning.js';
 
 const text = (description) => ({ type: 'string', description });
 const number = (description) => ({ type: 'number', description });
@@ -29,6 +31,16 @@ const PERIOD = {
     ...MONTHS,
   ],
 };
+
+// was this amount worked out for something else, such as one shop?
+const aboutElsewhere = (amount, category, trace) => {
+  const has = (t) => amountsIn(JSON.stringify(t.result)).includes(amount);
+  const same = (t) => findCategory(t.args.about || '') === category;
+  const sources = trace.filter((t) => t.args.about && has(t));
+  return sources.length > 0 && !sources.some(same);
+};
+
+export const limitKey = ({ category }) => `a limit on ${category}`;
 
 const last30Days = () => ({ r: state.last30, label: 'in the last 30 days' });
 const percent = (part, whole) => `${Math.round((part / whole) * 100)}%`;
@@ -248,9 +260,26 @@ export const TOOLS = {
     description: 'suggest a monthly limit for a category; the user approves it first',
     args: { category: text('an existing category'), amount: number('in rupees') },
     label: ({ category }) => `Drafted a ${category} limit`,
-    run({ category = '', amount }) {
+    run({ category = '', amount }, { question, trace = [] }) {
       const name = findCategory(category);
-      if (!name || FIXED.has(name)) return { error: `no spending category called ${category}` };
+      if (!name || FIXED.has(name)) {
+        const shop =
+          category && state.entries.find((t) => t.merchant.toLowerCase() === category.toLowerCase());
+        return {
+          error: shop
+            ? `limits are for whole categories, and ${shop.merchant} is a shop in ${shop.cat}. call what_if about ${shop.cat}, then use that amount`
+            : `no spending category called ${category}`,
+        };
+      }
+      if (aboutElsewhere(amount, name, trace))
+        return { error: `that amount isn't about all of ${name}. call what_if about ${name} first` };
+      const spent = sumOf(spendsAbout(name, state.last30));
+      if (spent && amount >= spent && !amountsIn(question.toLowerCase()).includes(amount))
+        return {
+          error: 'that is no lower than what they spend now. call what_if with a 10 to 20 percent cut',
+        };
+      if (isUnwanted(limitKey({ category: name })) && !/\b(?:limit|cap)\b/i.test(question))
+        return { error: 'they keep saying no to this. suggest something else' };
       return {
         proposal: { kind: 'limit', category: name, amount },
         status: 'shown to the user with a yes button',

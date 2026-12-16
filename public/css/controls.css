@@ -12,6 +12,10 @@
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
+#mePop {
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+}
 .pop.on {
   display: block;
 }

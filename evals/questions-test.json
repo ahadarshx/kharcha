@@ -1,31 +1,14 @@
 [
-  { "text": "is my food spending going up?", "tools": ["spending", "compare_months"] },
-  {
-    "text": "how much would i keep if i dropped spotify?",
-    "tools": ["bills_and_subscriptions", "what_if", "spending"]
-  },
-  { "text": "should i buy a 30000 phone now?", "tools": ["can_i_afford"] },
-  { "text": "am i on track to hit my savings target?", "tools": ["money_overview"] },
-  {
-    "text": "why does so much go on weekends... or is it just swiggy?",
-    "tools": ["spending", "saving_ideas"]
-  },
-  { "text": "what if i cut cabs by a quarter?", "tools": ["what_if"] },
-  { "text": "should i pause the goa trip?", "tools": ["goals"] },
-  {
-    "text": "can you suggest a sensible limit for transport?",
-    "tools": ["spending", "what_if", "propose_limit"],
-    "proposal": "limit"
-  },
-  {
-    "text": "i'm starting a new job in february with a longer commute, should i worry?",
-    "tools": ["remember", "spending", "money_overview"],
-    "remembers": true
-  },
-  { "text": "is the gym worth it?", "tools": ["spending", "bills_and_subscriptions"] },
-  { "text": "did i spend too much on my vacation to bali?", "tools": ["spending"], "unknown": true },
-  {
-    "text": "give me honest advice about my spending",
-    "tools": ["spending", "saving_ideas", "compare_months", "money_overview"]
-  }
+  {"text": "are my cab rides getting out of hand?", "tools": ["spending", "compare_months"]},
+  {"text": "what would cancelling netflix and spotify save me?", "tools": ["bills_and_subscriptions", "what_if"]},
+  {"text": "should i buy a 15000 watch this week?", "tools": ["can_i_afford"]},
+  {"text": "will my money last till payday?", "tools": ["money_overview"]},
+  {"text": "do i spend more at lunch or at night?", "tools": ["spending"]},
+  {"text": "what if i halve my grocery bill?", "tools": ["what_if"]},
+  {"text": "how far am i from my goa goal, and should i worry?", "tools": ["goals"]},
+  {"text": "what limit should i set for groceries?", "tools": ["spending", "what_if", "propose_limit"], "proposal": "limit"},
+  {"text": "suggest a limit for shopping", "tools": ["spending", "what_if", "propose_limit"], "proposal": "limit"},
+  {"text": "my rent goes up in january, what should i change?", "tools": ["remember", "money_overview", "saving_ideas", "spending"], "remembers": true},
+  {"text": "which shop should i cut down on first?", "tools": ["spending", "saving_ideas"]},
+  {"text": "was my trip to japan too expensive?", "tools": ["spending"], "unknown": true}
 ]

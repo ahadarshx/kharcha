@@ -274,6 +274,37 @@ const tests = {
     assert.equal(await page.evaluate(() => k.LIMITS.Shopping), after);
     assert(modelCalls.at(-1).some((m) => /aren't in your results/.test(m.content)));
   },
+
+  async 'learns habits and refusals'() {
+    await page.evaluate(() => {
+      for (let d = 1; d <= 8; d++)
+        k.addEntry({
+          at: new Date(Date.now() - d * 864e5 - 6e4),
+          amt: 35,
+          merchant: 'Lassi',
+          cat: 'Food',
+          acc: 'Cash',
+        });
+    });
+    await newChat();
+    await page.click('.nav [data-view="chat"]');
+    await page.locator('.pill', { hasText: 'Lassi ₹35?' }).click();
+    assert.equal(await page.inputValue('#input'), '35 Lassi from Cash');
+    assert.match(await say('35 lassi from cash'), /Saved 1/);
+
+    await page.click('.nav [data-view="insights"]');
+    await pause(600);
+    const idea = page.locator('.fix', { hasText: 'Lassi adds up' });
+    await idea.locator('[data-act="notforme"]').click();
+    assert.equal(await idea.count(), 0);
+    await pause(500);
+    await open({ ai: true });
+    assert.deepEqual(await page.evaluate(() => k.state.choices['less Lassi']), { yes: 0, no: 2 });
+    assert.match(
+      await page.locator('#statusList').innerHTML(),
+      /Lassi: 9 times[\s\S]*not hear about less Lassi[\s\S]*Guessing the category/,
+    );
+  },
 };
 
 let failed = 0;
