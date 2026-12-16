@@ -10,9 +10,11 @@
 question → agent picks a tool → code does the maths → figures checked → answer
 ```
 
-![the agent suggesting a transport limit](docs/agent.png)
+![the agent suggesting a food limit](docs/agent.png)
 
 <img alt="logging two spends from one message" src="docs/logging.png" width="49%"> <img alt="ways to afford a laptop" src="docs/afford.png" width="49%">
+
+<sub>the figures in the screenshots are made up</sub>
 
 </div>
 
@@ -83,6 +85,6 @@ npm run eval -- test rules quick deep               # the table above
 
 ## Limits
 
-It is a small test set, so treat it as a check, not a benchmark. Categories are the weakest part, mostly for Hinglish and unusual shops. Voice isn't covered by the tests. Rupees only, and not financial advice.
+It is a small test set, so treat it as a check, not a benchmark. Categories are the weakest part, mostly for Hinglish and unusual shops. The agent often suggests a limit in words without showing the yes button, and can word it as already done when nothing has changed. Voice isn't covered by the tests. Rupees only, and not financial advice.
 
 <sub>Qwen3 · Ollama · Node.js · SQLite · GSAP · Lenis · Manrope</sub>
