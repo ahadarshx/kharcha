@@ -14,8 +14,6 @@ question → agent picks a tool → code does the maths → figures checked → 
 
 <img alt="logging two spends from one message" src="docs/logging.png" width="49%"> <img alt="ways to afford a laptop" src="docs/afford.png" width="49%">
 
-<sub>the figures in the screenshots are made up</sub>
-
 </div>
 
 ## What's in it
