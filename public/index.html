@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kharcha</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-7 -7 46 46'%3E%3Crect x='-7' y='-7' width='46' height='46' rx='11' fill='%23101614'/%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23F6FAF8'/%3E%3Cstop offset='.5' stop-color='%23B4C3BC'/%3E%3Cstop offset='1' stop-color='%2373867F'/%3E%3C/linearGradient%3E%3ClinearGradient id='q' x1='1' x2='0' y2='1'%3E%3Cstop stop-color='%23F6FAF8'/%3E%3Cstop offset='1' stop-color='%2373867F'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M3.5 5.5 11.3 2V30H3.5Z'/%3E%3Cpath fill='url(%23q)' d='M12.7 13.8 21.2 2H30.5L19.8 16.8H12.7Z'/%3E%3Cpath fill='url(%23g)' d='M12.7 18.2H18.8C25.6 18.2 30 22.8 30 30H22C22 27.2 20.6 25.6 18 25.6H12.7Z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/shell.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <link rel="stylesheet" href="css/controls.css" />
+    <link rel="stylesheet" href="css/spends.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V15h-5v5.5h-4A1.5 1.5 0 0 1 4 19Z" />
+        </symbol>
+        <symbol id="i-dash" viewBox="0 0 24 24">
+          <rect x="3.5" y="3.5" width="7" height="8" rx="1.8" />
+          <rect x="13.5" y="3.5" width="7" height="5" rx="1.8" />
+          <rect x="13.5" y="11.5" width="7" height="9" rx="1.8" />
+          <rect x="3.5" y="14.5" width="7" height="6" rx="1.8" />
+        </symbol>
+        <symbol id="i-list" viewBox="0 0 24 24">
+          <path d="M9 6h11M9 12h11M9 18h11" />
+          <circle cx="4.5" cy="6" r="1" />
+          <circle cx="4.5" cy="12" r="1" />
+          <circle cx="4.5" cy="18" r="1" />
+        </symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24">
+          <path d="M9 18h6M10 21h4" />
+          <path
+            d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2v.5h5v-.5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"
+          />
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1.5" />
+        </symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24">
+          <path
+            d="M3.5 12.2V5A1.5 1.5 0 0 1 5 3.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0Z"
+          />
+          <circle cx="8" cy="8" r="1.4" />
+        </symbol>
+        <symbol id="c-tag" viewBox="0 0 24 24">
+          <path
+            d="M3.5 12.2V5A1.5 1.5 0 0 1 5 3.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0Z"
+          />
+          <circle cx="8" cy="8" r="1.4" />
+        </symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24">
+          <path
+            d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"
+          />
+          <path d="M3 6.5A2.5 2.5 0 0 0 5.5 9h13A1.5 1.5 0 0 1 20 10.5V15h-4a2 2 0 0 1 0-4h4" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m20 20-4.2-4.2" />
+        </symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24">
+          <path d="M15.5 5.5 18.5 8.5M4 20l1-4L16 5a2.1 2.1 0 0 1 3 3L8 19Z" />
+        </symbol>
+        <symbol id="i-side" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+          <path d="M9.5 4.5v15" />
+        </symbol>
+        <symbol id="i-clip" viewBox="0 0 24 24">
+          <path
+            d="m20 11.5-7.8 7.8a5 5 0 0 1-7-7.1l8-8a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"
+          />
+        </symbol>
+        <symbol id="i-mic" viewBox="0 0 24 24">
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24">
+          <path d="M9 14 4 9l5-5" />
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24">
+          <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+          <circle cx="15" cy="7" r="2" />
+          <circle cx="9" cy="17" r="2" />
+        </symbol>
+        <symbol id="i-sort" viewBox="0 0 24 24">
+          <path d="M8 5v14M4.5 15.5 8 19l3.5-3.5M16 19V5M12.5 8.5 16 5l3.5 3.5" />
+        </symbol>
+        <symbol id="i-image" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+          <circle cx="9" cy="10" r="1.8" />
+          <path d="m20.5 16-5-5-9 8.5" />
+        </symbol>
+        <symbol id="i-file" viewBox="0 0 24 24">
+          <path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8Z" />
+          <path d="M14 3.5V8h4.5M9 13h6M9 16.5h4" />
+        </symbol>
+        <symbol id="i-sms" viewBox="0 0 24 24">
+          <path
+            d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5Z"
+          />
+          <path d="M8 9h8M8 12.5h5" />
+        </symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+          <path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1-4.4A7.5 7.5 0 1 1 20 12.5Z" />
+        </symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z" /></symbol>
+        <symbol id="i-brain" viewBox="0 0 24 24">
+          <path
+            d="M9 4.5A2.5 2.5 0 0 0 6.5 7v.2A3 3 0 0 0 4.5 10a3 3 0 0 0 1 2.3A3 3 0 0 0 6.5 18 2.5 2.5 0 0 0 12 19V6.5a2 2 0 0 0-3-2Z"
+          />
+          <path
+            d="M15 4.5A2.5 2.5 0 0 1 17.5 7v.2a3 3 0 0 1 2 2.8 3 3 0 0 1-1 2.3 3 3 0 0 1-1 5.7A2.5 2.5 0 0 1 12 19"
+          />
+        </symbol>
+        <symbol id="i-warn" viewBox="0 0 24 24">
+          <path d="M12 4 2.8 19.5h18.4Z" />
+          <path d="M12 10v4.5M12 17.2v.1" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5V12l3 2" />
+        </symbol>
+        <symbol id="i-yes" viewBox="0 0 24 24">
+          <path
+            d="M7.5 10.5v9H5a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 5 10.5ZM7.5 10.5 11 3.5a2.3 2.3 0 0 1 2.3 2.5l-.4 3.5h5.4a2 2 0 0 1 2 2.4l-1.2 6a2 2 0 0 1-2 1.6H7.5"
+          />
+        </symbol>
+        <symbol id="i-no" viewBox="0 0 24 24">
+          <path
+            d="M16.5 13.5v-9H19a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5ZM16.5 13.5 13 20.5a2.3 2.3 0 0 1-2.3-2.5l.4-3.5H5.7a2 2 0 0 1-2-2.4l1.2-6a2 2 0 0 1 2-1.6h9.6"
+          />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <path
+            d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.5h6.4a1.5 1.5 0 0 0 1.5-1.5l.8-12"
+          />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="c-food" viewBox="0 0 24 24">
+          <path
+            d="M5 11h14a7 7 0 0 1-14 0ZM8 4.5c0 1.5 1 1.5 1 3M12 4c0 1.5 1 1.5 1 3M16 4.5c0 1.5 1 1.5 1 3"
+          />
+        </symbol>
+        <symbol id="c-groc" viewBox="0 0 24 24">
+          <path d="M3.5 5h2.2l2 10.5h10.6l1.9-7.5H7" />
+          <circle cx="9.5" cy="19.5" r="1.3" />
+          <circle cx="16.5" cy="19.5" r="1.3" />
+        </symbol>
+        <symbol id="c-trans" viewBox="0 0 24 24">
+          <path d="M5 16.5V10l2-5h10l2 5v6.5M5 13h14" />
+          <circle cx="8" cy="17.5" r="1.7" />
+          <circle cx="16" cy="17.5" r="1.7" />
+        </symbol>
+        <symbol id="c-shop" viewBox="0 0 24 24">
+          <path d="M5.5 8h13l-1 12h-11ZM9 10V7a3 3 0 0 1 6 0v3" />
+        </symbol>
+        <symbol id="c-bills" viewBox="0 0 24 24">
+          <path
+            d="M6.5 3.5h11v17l-2.2-1.5-2.1 1.5-1.2-1-1.2 1-2.1-1.5-2.2 1.5ZM9.5 8h5M9.5 11.5h5M9.5 15h3"
+          />
+        </symbol>
+        <symbol id="c-subs" viewBox="0 0 24 24">
+          <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15" />
+          <path d="M10.5 9.5v5l4-2.5Z" />
+        </symbol>
+        <symbol id="c-rent" viewBox="0 0 24 24">
+          <path d="M4 11 12 4.5l8 6.5M6 9.5V20h12V9.5M10 20v-5.5h4V20" />
+        </symbol>
+        <symbol id="c-health" viewBox="0 0 24 24">
+          <path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z" />
+        </symbol>
+        <symbol id="c-fun" viewBox="0 0 24 24">
+          <rect x="3.5" y="6.5" width="17" height="11" rx="2" />
+          <path d="M8 6.5v11M16 6.5v11M3.5 12H8M16 12h4.5" />
+        </symbol>
+        <symbol id="c-other" viewBox="0 0 24 24">
+          <circle cx="6.5" cy="12" r="1.2" />
+          <circle cx="12" cy="12" r="1.2" />
+          <circle cx="17.5" cy="12" r="1.2" />
+        </symbol>
+        <symbol id="c-save" viewBox="0 0 24 24">
+          <path d="M12 4v4M8 6l1.5 2.5M16 6l-1.5 2.5" />
+          <rect x="4" y="10" width="16" height="10" rx="3" />
+          <path d="M12 13.5v3" />
+        </symbol>
+        <symbol id="c-income" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></symbol>
+        <symbol id="c-move" viewBox="0 0 24 24">
+          <path d="M4 8h14M14.5 4.5 18 8l-3.5 3.5M20 16H6M9.5 12.5 6 16l3.5 3.5" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="app" id="app">
+      <aside class="side">
+        <div class="brand">
+          <span class="mark xs"></span><span class="lb">Kharcha</span
+          ><button class="sqr" data-act="side" aria-label="Close sidebar" title="Close sidebar (Ctrl .)">
+            <svg class="i"><use href="#i-side" /></svg>
+          </button>
+        </div>
+        <button class="find" data-act="search">
+          <svg class="i"><use href="#i-search" /></svg><span class="lb">Search</span><kbd>Ctrl K</kbd>
+        </button>
+        <nav class="nav" aria-label="Main">
+          <span class="nav-ind" aria-hidden="true"></span>
+          <button data-view="chat" aria-current="page">
+            <svg class="i"><use href="#i-home" /></svg><span class="lb">Home</span>
+          </button>
+          <button data-view="dash">
+            <svg class="i"><use href="#i-dash" /></svg><span class="lb">Dashboard</span>
+          </button>
+          <button data-view="spends">
+            <svg class="i"><use href="#i-list" /></svg><span class="lb">Spends</span>
+          </button>
+          <button data-view="cats">
+            <svg class="i"><use href="#i-tag" /></svg><span class="lb">Categories</span>
+          </button>
+          <button data-view="insights">
+            <svg class="i"><use href="#i-bulb" /></svg><span class="lb">Insights</span
+            ><span class="n" id="insN" hidden></span>
+          </button>
+          <button data-view="goals">
+            <svg class="i"><use href="#i-target" /></svg><span class="lb">Goals</span>
+          </button>
+          <button data-view="accounts">
+            <svg class="i"><use href="#i-wallet" /></svg><span class="lb">Accounts</span>
+          </button>
+        </nav>
+        <div class="hist" id="histWrap"><div id="hist"></div></div>
+        <button class="me" data-pop="mePop">
+          <span class="av" id="meAv"></span
+          ><span class="lb"
+            ><b id="meName"></b><small><i></i>On this laptop</small></span
+          ><svg class="i"><use href="#i-chev" /></svg>
+        </button>
+      </aside>
+
+      <main class="main">
+        <div class="top">
+          <button
+            class="sqr open-side"
+            data-act="side"
+            aria-label="Open sidebar"
+            title="Open sidebar (Ctrl .)"
+          >
+            <svg class="i"><use href="#i-side" /></svg>
+          </button>
+          <span class="grow"></span>
+          <button class="sqr" data-act="newchat" aria-label="New chat" title="New chat">
+            <svg class="i"><use href="#i-pen" /></svg>
+          </button>
+        </div>
+
+        <section class="view on chat empty" id="v-chat" aria-label="Home">
+          <div class="hello">
+            <span class="mark lg"></span>
+            <h1 id="greet"></h1>
+          </div>
+          <div class="scroll" id="chatScroll"><div class="thread" id="thread" aria-live="polite"></div></div>
+          <div class="dock">
+            <div class="composer glass" id="composer">
+              <div class="atts" id="atts"></div>
+              <div class="rec">
+                <span class="wave"><i></i><i></i><i></i><i></i></span><span id="recTime">0:00</span>
+              </div>
+              <label class="sr" for="input">Message</label>
+              <textarea id="input" rows="1" placeholder="Spent 200 on lunch…"></textarea>
+              <div class="row">
+                <button
+                  class="tool icon"
+                  data-act="attach"
+                  aria-label="Attach a photo or statement"
+                  title="Attach a photo or statement"
+                >
+                  <svg class="i"><use href="#i-clip" /></svg>
+                </button>
+                <input type="file" id="file" accept="image/*,.csv,.txt" multiple hidden />
+                <span class="grow"></span>
+                <button class="tool icon mic" id="micBtn" aria-label="Speak" title="Speak">
+                  <svg class="i"><use href="#i-mic" /></svg>
+                </button>
+                <button class="send" id="sendBtn" aria-label="Send" disabled>
+                  <svg class="i"><use href="#i-up" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="under">
+              <button class="pick" data-pop="modelPop" id="modelBtn">
+                <svg class="i"><use href="#i-bolt" /></svg><span>Quick</span
+                ><svg class="i"><use href="#i-chev" /></svg></button
+              ><span class="grow"></span><button class="budget" id="today" data-go='{"view":"dash"}'></button>
+            </div>
+          </div>
+          <div class="below"><div class="pills" id="pills"></div></div>
+          <div class="spacer-b"></div>
+        </section>
+
+        <section class="view" id="v-dash" aria-label="Dashboard">
+          <div class="scroll"><div class="page" id="dashPage"></div></div>
+        </section>
+        <section class="view" id="v-spends" aria-label="Spends">
+          <div class="scroll">
+            <div class="page">
+              <div class="head"><h1>Spends</h1></div>
+              <div class="filters">
+                <label class="search"
+                  ><svg class="i"><use href="#i-search" /></svg><span class="sr">Search</span
+                  ><input class="input" id="q" type="search" placeholder="Search"
+                /></label>
+                <button class="fb" data-pop="rangePop" id="rangeBtn">
+                  <svg class="i"><use href="#i-cal" /></svg><span></span>
+                </button>
+                <div class="seg" role="group" aria-label="Type" id="typeSeg">
+                  <button data-type="all">All</button><button data-type="out">Spent</button
+                  ><button data-type="in">In</button><button data-type="move">Moved</button>
+                </div>
+                <button class="fb" data-pop="catPop" id="catBtn"><span></span></button>
+                <button class="fb" data-pop="accPop" id="accBtn"><span></span></button>
+                <button class="fb" data-pop="morePop" id="moreBtn">
+                  <svg class="i"><use href="#i-sliders" /></svg><span></span>
+                </button>
+                <button class="fb" data-pop="sortPop" id="sortBtn">
+                  <svg class="i"><use href="#i-sort" /></svg><span></span>
+                </button>
+              </div>
+              <div class="tokens" id="tokens"></div>
+              <div class="sum" id="sum"></div>
+              <div class="split" id="split">
+                <ul class="txs" id="txs"></ul>
+                <aside class="detail glass" id="detail" aria-label="Details" data-lenis-prevent></aside>
+              </div>
+              <div class="scrim" data-act="closedetail"></div>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="v-insights" aria-label="Insights">
+          <div class="scroll"><div class="page" id="insPage"></div></div>
+        </section>
+        <section class="view" id="v-goals" aria-label="Goals">
+          <div class="scroll"><div class="page" id="goalPage"></div></div>
+        </section>
+        <section class="view" id="v-cats" aria-label="Categories">
+          <div class="scroll"><div class="page" id="catPage"></div></div>
+        </section>
+        <section class="view" id="v-accounts" aria-label="Accounts">
+          <div class="scroll"><div class="page" id="accPage"></div></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="pop" id="modelPop" role="menu">
+      <button class="opt" role="menuitemradio" data-model="Quick" aria-checked="true">
+        <svg class="i"><use href="#i-bolt" /></svg><span><b>Quick</b><small>Fast. For logging.</small></span
+        ><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+      <button class="opt" role="menuitemradio" data-model="Deep" aria-checked="false">
+        <svg class="i"><use href="#i-brain" /></svg><span><b>Deep</b><small>Slower. For advice.</small></span
+        ><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+    </div>
+    <div class="pop" id="mePop"><div id="statusList"></div></div>
+    <div class="pop" id="rangePop" role="menu">
+      <button class="opt" role="menuitemradio" data-range="cycle">
+        <span><b>This cycle</b><small id="rngCycle"></small></span
+        ><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+      <button class="opt" role="menuitemradio" data-range="last">
+        <span><b>Last cycle</b><small id="rngLast"></small></span
+        ><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+      <button class="opt" role="menuitemradio" data-range="30">
+        <span><b>Last 30 days</b></span
+        ><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+      <button class="opt" role="menuitemradio" data-range="all">
+        <span><b>Everything</b></span
+        ><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+      <hr />
+      <div class="two">
+        <label class="field">From<input class="input" type="date" id="fFrom" /></label
+        ><label class="field">To<input class="input" type="date" id="fTo" /></label>
+      </div>
+    </div>
+    <div class="pop" id="catPop"></div>
+    <div class="pop" id="accPop"></div>
+    <div class="pop" id="morePop">
+      <p class="ph">Amount</p>
+      <div class="two">
+        <label class="field">Min ₹<input class="input" type="number" inputmode="numeric" id="fMin" /></label
+        ><label class="field">Max ₹<input class="input" type="number" inputmode="numeric" id="fMax" /></label>
+      </div>
+      <hr />
+      <p class="ph">Source</p>
+      <div id="srcList"></div>
+      <hr />
+      <label class="chk"><input type="checkbox" id="fRegret" />Regretted</label
+      ><label class="chk"><input type="checkbox" id="fLate" />After 10 pm</label>
+    </div>
+    <div class="pop" id="sortPop" role="menu">
+      <button class="opt" role="menuitemradio" data-sort="new">
+        <b>Newest</b><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+      <button class="opt" role="menuitemradio" data-sort="old">
+        <b>Oldest</b><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+      <button class="opt" role="menuitemradio" data-sort="high">
+        <b>Biggest</b><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+      <button class="opt" role="menuitemradio" data-sort="low">
+        <b>Smallest</b><svg class="i tick"><use href="#i-check" /></svg>
+      </button>
+    </div>
+    <div class="palette" id="palette" hidden role="dialog" aria-label="Search">
+      <div class="pal">
+        <label class="pal-q"
+          ><svg class="i"><use href="#i-search" /></svg><span class="sr">Search</span
+          ><input id="palQ" type="search" placeholder="Search spends and chats" autocomplete="off"
+        /></label>
+        <div class="pal-res" id="palRes"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="onboard" id="onboard" hidden><form class="ob" id="obForm" autocomplete="off"></form></div>
+
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/lenis.min.js" defer></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

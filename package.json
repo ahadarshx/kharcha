@@ -1,0 +1,20 @@
+{
+  "name": "kharcha",
+  "version": "1.0.0",
+  "description": "A private finance assistant you talk to, running on local language models",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node tests/e2e.js",
+    "eval": "node evals/run.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
